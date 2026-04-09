@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConcreteCalc — Free Hosting Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f1117;--surface:#161b27;--surface2:#1e2535;--border:#2a3347;
+    --gold:#f0a500;--teal:#00c9a7;--red:#ff4d6d;--green:#22c55e;
+    --text:#e8ecf4;--text2:#c8d0e0;--text3:#7a8499;--text4:#4a5568;
+    --mono:'Share Tech Mono',monospace;--sans:'Barlow',sans-serif;--r:6px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(42,51,71,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(42,51,71,.5) 1px,transparent 1px),linear-gradient(rgba(42,51,71,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(42,51,71,.15) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:24px 16px 60px}
+
+  /* HEADER */
+  .hdr{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .logo{width:42px;height:42px;background:var(--gold);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo svg{width:22px;height:22px;color:var(--bg)}
+  .hdr h1{font-weight:700;font-size:19px;letter-spacing:-.3px;line-height:1.1}
+  .hdr p{font-size:11px;color:var(--gold);font-weight:500;margin-top:2px}
+
+  /* FREE BADGE */
+  .free-banner{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:var(--r);padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .free-banner svg{width:18px;height:18px;color:var(--green);flex-shrink:0}
+  .free-banner p{font-size:12px;color:#86efac;line-height:1.4}
+  .free-banner strong{color:var(--green)}
+
+  /* PANELS */
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+  .ph{background:var(--surface2);border-bottom:1px solid var(--border);padding:9px 14px;display:flex;align-items:center;gap:8px}
+  .badge{background:var(--gold);color:var(--bg);font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px}
+  .badge.teal{background:var(--teal);color:#000}
+  .badge.green{background:var(--green);color:#000}
+  .ph-label{font-weight:700;font-size:13px;color:var(--text2)}
+  .ph-note{margin-left:auto;font-size:10px;color:var(--text4);font-family:var(--mono)}
+  .pb{padding:14px}
+
+  /* OPTION CARDS */
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+  @media(max-width:420px){.options{grid-template-columns:1fr}}
+  .opt-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .15s}
+  .opt-card:hover{border-color:var(--gold);background:rgba(240,165,0,.05)}
+  .opt-card.rec{border-color:var(--gold);background:rgba(240,165,0,.07)}
+  .opt-rec-badge{background:var(--gold);color:var(--bg);font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;font-family:var(--mono);float:right;margin-top:2px}
+  .opt-name{font-weight:700;font-size:14px;color:var(--text);margin-bottom:3px}
+  .opt-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .pill{font-size:9px;font-weight:600;padding:2px 7px;border-radius:10px;font-family:var(--mono)}
+  .pill-green{background:rgba(34,197,94,.15);color:var(--green)}
+  .pill-teal{background:rgba(0,201,167,.15);color:var(--teal)}
+  .pill-gold{background:rgba(240,165,0,.15);color:var(--gold)}
+
+  /* STEPS */
+  .steps{display:flex;flex-direction:column;gap:10px}
+  .step-row{display:flex;gap:11px;align-items:flex-start}
+  .snum{min-width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+  .snum.teal{background:var(--teal)}
+  .stext{font-size:12px;color:var(--text2);line-height:1.6;padding-top:3px}
+  .stext strong{color:var(--text);font-weight:600}
+  .stext code{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--border);padding:1px 6px;border-radius:3px;color:var(--teal)}
+  .stext a{color:var(--gold);text-decoration:none}
+  .stext a:hover{text-decoration:underline}
+
+  /* LINK BUTTON */
+  .link-btn{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--bg);font-size:12px;font-weight:700;padding:9px 18px;border-radius:var(--r);text-decoration:none;transition:background .15s;margin-top:10px}
+  .link-btn:hover{background:#ffc233}
+  .link-btn.outline{background:transparent;color:var(--teal);border:1px solid rgba(0,201,167,.4)}
+  .link-btn.outline:hover{background:rgba(0,201,167,.08)}
+
+  /* CODE BLOCK */
+  .code-block{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:11px 13px;font-family:var(--mono);font-size:11px;color:var(--teal);margin-top:8px;line-height:1.8;white-space:pre;overflow-x:auto}
+
+  /* INFO STRIP */
+  .info{background:rgba(0,201,167,.07);border-left:3px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:9px 12px;font-size:12px;color:var(--text3);line-height:1.5;margin-top:8px}
+  .info strong{color:var(--text2)}
+
+  /* URL DISPLAY */
+  .url-display{background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.25);border-radius:var(--r);padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--gold);margin-top:8px;word-break:break-all}
+
+  /* SECTION DIVIDER */
+  .sec-div{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:10px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.8px}
+  .sec-div::before,.sec-div::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  /* TABS */
+  .tabs{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+  .tab{flex:1;background:var(--bg);border:none;border-right:1px solid var(--border);color:var(--text3);font-family:var(--sans);font-weight:600;font-size:11px;padding:8px 4px;cursor:pointer;transition:all .12s;text-align:center}
+  .tab:last-child{border-right:none}
+  .tab:hover{background:var(--surface2);color:var(--text2)}
+  .tab.active{background:rgba(240,165,0,.1);color:var(--gold);border-bottom:2px solid var(--gold)}
+  .tab-content{display:none}
+  .tab-content.active{display:block}
+
+  /* COMPARISON TABLE */
+  .cmp-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:2px}
+  .cmp-table th{background:var(--surface2);color:var(--text3);font-weight:600;padding:7px 10px;text-align:left;border:1px solid var(--border)}
+  .cmp-table td{padding:7px 10px;border:1px solid var(--border);color:var(--text3);vertical-align:top}
+  .cmp-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .yes{color:var(--green);font-weight:600}
+  .no{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="13" rx="1"/><path d="M6 7V5a2 2 0 014 0v2"/><path d="M14 7V5a2 2 0 014 0v2"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+    </div>
+    <div>
+      <h1>ConcreteCalc</h1>
+      <p>Free Hosting Guide · 100% No Subscription</p>
+    </div>
+  </div>
+
+  <div class="free-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <p>All options below are <strong>100% free, no credit card, no subscription, no usage limits</strong> for static sites. Your app will stay live permanently.</p>
+  </div>
+
+  <!-- Comparison -->
+  <div class="panel">
+    <div class="ph">
+      <span class="badge">COMPARE</span>
+      <span class="ph-label">Free hosting options</span>
+    </div>
+    <div class="pb">
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Platform</th><th>Free forever</th><th>No login needed</th><th>PWA support</th><th>Custom domain</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong style="color:var(--gold)">GitHub Pages ★</strong></td><td class="yes">✓ Yes</td><td class="no">✗ Need account</td><td class="yes">✓ Yes</td><td class="yes">✓ Free</td></tr>
+          <tr><td><strong style="color:var(--teal)">Cloudflare Pages</strong></td><td class="yes">✓ Yes</td><td class="no">✗ Need account</td><td class="yes">✓ Yes</td><td class="yes">✓ Free</td></tr>
+          <tr><td>Surge.sh</td><td class="yes">✓ Yes</td><td class="no">✗ Need account</td><td class="yes">✓ Yes</td><td class="yes">✓ Free</td></tr>
+          <tr><td>Netlify</td><td style="color:var(--red)">⚠ Can suspend</td><td class="no">✗ Need account</td><td class="yes">✓ Yes</td><td class="yes">✓ Free</td></tr>
+        </tbody>
+      </table>
+      <div class="info" style="margin-top:10px">We recommend <strong>GitHub Pages</strong> — it has been free for static sites since 2008, is owned by Microsoft, and never suspends sites for traffic.</div>
+    </div>
+  </div>
+
+  <!-- MAIN: GitHub + Cloudflare tabs -->
+  <div class="panel">
+    <div class="ph">
+      <span class="badge">DEPLOY</span>
+      <span class="ph-label">Step-by-step deployment</span>
+    </div>
+    <div class="pb">
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('gh',this)">GitHub Pages</button>
+        <button class="tab" onclick="switchTab('cf',this)">Cloudflare Pages</button>
+        <button class="tab" onclick="switchTab('surge',this)">Surge.sh</button>
+      </div>
+
+      <!-- GITHUB PAGES -->
+      <div class="tab-content active" id="tab-gh">
+        <div class="steps">
+          <div class="step-row">
+            <div class="snum">1</div>
+            <div class="stext">Create a free account at <a href="https://github.com" target="_blank">github.com</a> (if you don't have one already)</div>
+          </div>
+          <div class="step-row">
+            <div class="snum">2</div>
+            <div class="stext">Click the <strong>+</strong> button (top right) → <strong>New repository</strong><br>Name it <code>concretecalc</code> · Set to <strong>Public</strong> · Click <strong>Create repository</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="snum">3</div>
+            <div class="stext">On the next screen click <strong>uploading an existing file</strong><br>Drag and drop all 4 files:<br><code>index.html</code> &nbsp;<code>manifest.json</code> &nbsp;<code>sw.js</code> &nbsp;<code>share.html</code></div>
+          </div>
+          <div class="step-row">
+            <div class="snum">4</div>
+            <div class="stext">Click <strong>Commit changes</strong> (green button at the bottom)</div>
+          </div>
+          <div class="step-row">
+            <div class="snum">5</div>
+            <div class="stext">Go to <strong>Settings</strong> tab → <strong>Pages</strong> (left sidebar) → Under <em>Source</em> choose <strong>Deploy from a branch</strong> → Branch: <code>main</code> → Folder: <code>/ (root)</code> → Click <strong>Save</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="snum">6</div>
+            <div class="stext">Wait ~60 seconds then refresh. Your app URL will appear:<br></div>
+          </div>
+        </div>
+        <div class="url-display">https://YOUR-USERNAME.github.io/concretecalc</div>
+        <div class="info">Your app is now live permanently for free. GitHub Pages has no bandwidth limits, no expiry, and no suspension for normal use.</div>
+        <a class="link-btn" href="https://github.com/new" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Create GitHub repo
+        </a>
+      </div>
+
+      <!-- CLOUDFLARE PAGES -->
+      <div class="tab-content" id="tab-cf">
+        <div class="steps">
+          <div class="step-row">
+            <div class="snum teal">1</div>
+            <div class="stext">Create a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank">cloudflare.com</a></div>
+          </div>
+          <div class="step-row">
+            <div class="snum teal">2</div>
+            <div class="stext">From the dashboard, click <strong>Workers &amp; Pages</strong> → <strong>Pages</strong> → <strong>Create a project</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="snum teal">3</div>
+            <div class="stext">Choose <strong>Direct Upload</strong> (you don't need GitHub for this method)</div>
+          </div>
+          <div class="step-row">
+            <div class="snum teal">4</div>
+            <div class="stext">Give your project a name like <code>concretecalc</code> → click <strong>Create project</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="snum teal">5</div>
+            <div class="stext">Drag your <strong>concrete-estimator</strong> folder onto the upload area (or select all 4 files) → click <strong>Deploy site</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="snum teal">6</div>
+            <div class="stext">Your app is live instantly at:</div>
+          </div>
+        </div>
+        <div class="url-display">https://concretecalc.pages.dev</div>
+        <div class="info">Cloudflare Pages is free forever with unlimited bandwidth. It's backed by Cloudflare's global CDN so it loads fast anywhere in Australia.</div>
+        <a class="link-btn" href="https://dash.cloudflare.com/sign-up" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Sign up for Cloudflare
+        </a>
+      </div>
+
+      <!-- SURGE -->
+      <div class="tab-content" id="tab-surge">
+        <div class="steps">
+          <div class="step-row">
+            <div class="snum">1</div>
+            <div class="stext">Install Node.js from <a href="https://nodejs.org" target="_blank">nodejs.org</a> (free)</div>
+          </div>
+          <div class="step-row">
+            <div class="snum">2</div>
+            <div class="stext">Open Terminal (Mac/Linux) or Command Prompt (Windows) and install Surge:</div>
+          </div>
+        </div>
+        <div class="code-block">npm install --global surge</div>
+        <div class="steps" style="margin-top:10px">
+          <div class="step-row">
+            <div class="snum">3</div>
+            <div class="stext">Navigate to your app folder and run:</div>
+          </div>
+        </div>
+        <div class="code-block">cd concrete-estimator
+surge</div>
+        <div class="steps" style="margin-top:10px">
+          <div class="step-row">
+            <div class="snum">4</div>
+            <div class="stext">Surge asks for an email and password (creates account automatically), then deploys. Your URL will be:</div>
+          </div>
+        </div>
+        <div class="url-display">https://concretecalc.surge.sh</div>
+        <div class="info">Surge.sh is 100% free for static sites with no bandwidth limits. You can set a custom subdomain name.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- After deploying -->
+  <div class="panel">
+    <div class="ph">
+      <span class="badge green">DONE</span>
+      <span class="ph-label">After deploying — share with your team</span>
+    </div>
+    <div class="pb">
+      <div class="steps">
+        <div class="step-row">
+          <div class="snum" style="background:var(--teal);color:#000">1</div>
+          <div class="stext">Copy your live URL (e.g. <code>https://yourname.github.io/concretecalc</code>)</div>
+        </div>
+        <div class="step-row">
+          <div class="snum" style="background:var(--teal);color:#000">2</div>
+          <div class="stext">Open <code>share.html</code> and paste the URL there to generate a QR code, SMS, email and WhatsApp messages</div>
+        </div>
+        <div class="step-row">
+          <div class="snum" style="background:var(--teal);color:#000">3</div>
+          <div class="stext">Send the link to your team — they open it on their phone, tap <strong>Add to Home Screen</strong> and it installs as a full offline PWA app</div>
+        </div>
+      </div>
+      <div class="info" style="margin-top:12px">
+        <strong>Updating the app</strong> — if you make changes to <code>index.html</code>, just upload the new file to your GitHub repo (drag and drop again). The site updates within 60 seconds and everyone gets the new version automatically.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+</script>
+</body>
+</html>
